@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Semáforo con compuertas lógicas: 555, 4017, OR y NOT</title>
+  <meta name="description" content="Aprende a armar un semáforo digital con un 555, un contador 74HC4017 y compuertas OR y NOT. Simulador interactivo, tabla de verdad, diagrama de tiempos y guía paso a paso en la protoboard.">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Librerías por CDN (jsDelivr) con versión fija. Se cargan bajo demanda desde js/. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger/+esm",
+      "gsap/SplitText": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/SplitText/+esm",
+      "gsap/DrawSVGPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/DrawSVGPlugin/+esm",
+      "gsap/MotionPathPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/MotionPathPlugin/+esm"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img src="assets/favicon.svg" alt="" width="28" height="28">
+      <span>Semáforo lógico</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#funcionamiento">Cómo funciona</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#tabla">Tabla</a></li>
+        <li><a href="#tiempos">Tiempos</a></li>
+        <li><a href="#armado">Armado</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">Electrónica digital, paso a paso</p>
+        <h1 id="hero-title" class="hero__title">Un semáforo hecho con compuertas lógicas</h1>
+        <p class="hero__lead">Un <strong>555</strong> marca el ritmo, un <strong>74HC4017</strong> cuenta de 0 a 9 y unas compuertas <strong>OR</strong> y <strong>NOT</strong> deciden qué luz se enciende: 5 segundos en rojo, 4 en verde y 1 en amarillo.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#simulador">Probar el simulador</a>
+          <a class="btn" href="#armado">Ver la guía de armado</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <!-- Contenedor de la escena 3D (se monta solo si hay WebGL y no hay movimiento reducido). -->
+        <div id="hero-3d" class="stage3d" data-stage="hero" hidden></div>
+
+        <!-- Versión 2D: visible por defecto y como respaldo. -->
+        <svg id="hero-2d" class="hero-light" viewBox="0 0 160 400" role="img" aria-labelledby="hero-2d-title">
+          <title id="hero-2d-title">Semáforo: la luz roja está encendida</title>
+          <rect x="70" y="300" width="20" height="100" rx="4" class="hero-light__pole"/>
+          <rect x="20" y="10" width="120" height="300" rx="26" class="hero-light__body"/>
+          <circle cx="80" cy="70" r="34" class="lamp lamp--rojo" data-light="rojo"/>
+          <circle cx="80" cy="160" r="34" class="lamp lamp--amarillo" data-light="amarillo"/>
+          <circle cx="80" cy="250" r="34" class="lamp lamp--verde" data-light="verde"/>
+        </svg>
+
+        <p class="state-readout" data-readout>
+          <span class="state-readout__light">Luz: <strong data-readout-light>Rojo</strong></span>
+          <span>Cuenta del 4017: <strong data-readout-count>0</strong></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ CÓMO FUNCIONA ═══════════════════ -->
+    <section id="funcionamiento" class="section" aria-labelledby="func-title">
+      <div class="section__head">
+        <p class="eyebrow">1 · La idea</p>
+        <h2 id="func-title">Cómo funciona</h2>
+        <p>El circuito tiene cuatro bloques. Cada uno hace una sola cosa, y juntos forman el semáforo.</p>
+      </div>
+
+      <figure class="figure">
+        <svg id="block-diagram" class="block-diagram" viewBox="0 0 1000 300" role="img" aria-labelledby="bd-title bd-desc">
+          <title id="bd-title">Diagrama de bloques</title>
+          <desc id="bd-desc">El 555 genera un pulso de 1 Hz que entra al contador 4017. Las diez salidas del contador pasan por las compuertas OR y NOT, que encienden los LED rojo, amarillo o verde.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g class="bd-block" data-block="555">
+            <rect x="10" y="100" width="180" height="100" rx="14"/>
+            <text x="100" y="142" text-anchor="middle" class="bd-name">555</text>
+            <text x="100" y="172" text-anchor="middle" class="bd-sub">Reloj · 1 Hz</text>
+          </g>
+          <path class="bd-wire draw-on-scroll" d="M190 150 H 270" marker-end="url(#arrow)"/>
+          <g class="bd-block" data-block="4017">
+            <rect x="275" y="100" width="190" height="100" rx="14"/>
+            <text x="370" y="142" text-anchor="middle" class="bd-name">74HC4017</text>
+            <text x="370" y="172" text-anchor="middle" class="bd-sub">Cuenta 0 → 9</text>
+          </g>
+          <path class="bd-wire draw-on-scroll" d="M465 130 H 545" marker-end="url(#arrow)"/>
+          <path class="bd-wire draw-on-scroll" d="M465 170 H 545" marker-end="url(#arrow)"/>
+          <g class="bd-block" data-block="logica">
+            <rect x="550" y="100" width="200" height="100" rx="14"/>
+            <text x="650" y="142" text-anchor="middle" class="bd-name">OR + NOT</text>
+            <text x="650" y="172" text-anchor="middle" class="bd-sub">Decide la luz</text>
+          </g>
+          <path class="bd-wire draw-on-scroll" d="M750 150 C 800 150 800 60 850 60" marker-end="url(#arrow)"/>
+          <path class="bd-wire draw-on-scroll" d="M750 150 H 850" marker-end="url(#arrow)"/>
+          <path class="bd-wire draw-on-scroll" d="M750 150 C 800 150 800 240 850 240" marker-end="url(#arrow)"/>
+          <g class="bd-led"><circle cx="890" cy="60" r="26" class="lamp--rojo"/><text x="930" y="66">Rojo</text></g>
+          <g class="bd-led"><circle cx="890" cy="150" r="26" class="lamp--amarillo"/><text x="930" y="156">Amar.</text></g>
+          <g class="bd-led"><circle cx="890" cy="240" r="26" class="lamp--verde"/><text x="930" y="246">Verde</text></g>
+        </svg>
+      </figure>
+
+      <ol class="cards">
+        <li class="card">
+          <h3>1. El reloj: 555</h3>
+          <p>Configurado como <em>astable</em>, el 555 oscila solo. Con R1 = 10 kΩ, R2 = 68 kΩ y C1 = 10 µF, la frecuencia es f ≈ 1,44 / ((R1 + 2·R2)·C1) ≈ <strong>0,99 Hz</strong>: un pulso por segundo.</p>
+        </li>
+        <li class="card">
+          <h3>2. El contador: 74HC4017</h3>
+          <p>Tiene diez salidas, Q0 a Q9, y solo una vale 1 a la vez. Con cada pulso, el "1" salta a la siguiente. Después de Q9 vuelve a Q0: un ciclo de 10 segundos.</p>
+        </li>
+        <li class="card">
+          <h3>3. La lógica: OR y NOT</h3>
+          <p><strong>VERDE</strong> = Q5 + Q6 + Q7 + Q8 (tres compuertas OR). <strong>AMARILLO</strong> = Q9. <strong>ROJO</strong> = NOT(VERDE + Q9): si no es verde ni amarillo, es rojo. Así cubre Q0–Q4 sin cablear esas cinco salidas.</p>
+        </li>
+        <li class="card">
+          <h3>4. Las luces: LED</h3>
+          <p>Cada salida enciende un LED a través de una resistencia de 330 Ω, que limita la corriente a unos 9 mA. El resultado: 5 s rojo, 4 s verde y 1 s amarillo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═══════════════════ SIMULADOR ═══════════════════ -->
+    <section id="simulador" class="section section--sim" aria-labelledby="sim-title">
+      <div class="section__head">
+        <p class="eyebrow">2 · Pruébalo</p>
+        <h2 id="sim-title">Simulador del circuito</h2>
+        <p>Mira cómo el pulso del reloj mueve el "1" por las salidas del contador y cómo las compuertas eligen la luz. Puedes pausarlo y avanzar pulso a pulso.</p>
+      </div>
+
+      <div class="sim">
+        <div class="sim__controls" role="group" aria-label="Controles del simulador">
+          <button type="button" class="btn btn--primary" data-action="toggle" aria-pressed="false">
+            <span data-label-play>Iniciar</span>
+          </button>
+          <button type="button" class="btn" data-action="step" aria-label="Avanzar un pulso de reloj">Pulso +1</button>
+          <button type="button" class="btn" data-action="back" aria-label="Retroceder un pulso">−1</button>
+          <button type="button" class="btn" data-action="reset">Reiniciar</button>
+          <label class="speed">
+            <span>Velocidad</span>
+            <select data-action="speed">
+              <option value="0.5">0,5×</option>
+              <option value="1" selected>1× (real)</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sim__board">
+          <svg id="sim-svg" class="sim-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
+            <title id="sim-svg-title">Esquema del semáforo</title>
+            <desc id="sim-svg-desc">El 555 envía pulsos al 74HC4017. Sus salidas Q5 a Q8 entran a tres compuertas OR que dan la señal verde. Una cuarta OR suma verde y Q9, y un inversor NOT entrega la señal roja. Q9 enciende directamente el LED amarillo.</desc>
+            <!-- Lo dibuja js/sim2d.js -->
+          </svg>
+        </div>
+
+        <dl class="sim__status" aria-label="Estado del circuito">
+          <div><dt>Reloj (555, pin 3)</dt><dd data-status="clock">Bajo (0)</dd></div>
+          <div><dt>Cuenta del 4017</dt><dd data-status="count">0 (salida Q0 en 1)</dd></div>
+          <div><dt>LED rojo</dt><dd data-status="rojo">Encendido</dd></div>
+          <div><dt>LED amarillo</dt><dd data-status="amarillo">Apagado</dd></div>
+          <div><dt>LED verde</dt><dd data-status="verde">Apagado</dd></div>
+        </dl>
+        <p class="visually-hidden" aria-live="polite" data-live></p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ TABLA DE VERDAD ═══════════════════ -->
+    <section id="tabla" class="section" aria-labelledby="tabla-title">
+      <div class="section__head">
+        <p class="eyebrow">3 · La lógica en números</p>
+        <h2 id="tabla-title">Tabla de verdad</h2>
+        <p>Cada fila es un segundo del ciclo. La fila resaltada es el estado actual del simulador; puedes hacer clic en una fila para saltar a ese estado.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de verdad, desplazable">
+        <table class="truth" id="truth-table">
+          <caption class="visually-hidden">Señales del circuito para cada cuenta del 4017</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cuenta</th>
+              <th scope="col">Salida en 1</th>
+              <th scope="col">Q5+Q6</th>
+              <th scope="col">Q7+Q8</th>
+              <th scope="col">VERDE</th>
+              <th scope="col">VERDE+Q9</th>
+              <th scope="col">ROJO (NOT)</th>
+              <th scope="col">AMARILLO (Q9)</th>
+              <th scope="col">Luz</th>
+            </tr>
+          </thead>
+          <tbody><!-- js/views.js --></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ DIAGRAMA DE TIEMPOS ═══════════════════ -->
+    <section id="tiempos" class="section" aria-labelledby="tiempos-title">
+      <div class="section__head">
+        <p class="eyebrow">4 · En el tiempo</p>
+        <h2 id="tiempos-title">Diagrama de tiempos</h2>
+        <p>Un ciclo completo dura 10 pulsos de reloj. La línea vertical marca el instante actual.</p>
+      </div>
+      <div class="timing-wrap" tabindex="0" role="region" aria-label="Diagrama de tiempos, desplazable">
+        <svg id="timing-svg" class="timing-svg" role="img" aria-labelledby="timing-title timing-desc">
+          <title id="timing-title">Diagrama de tiempos del semáforo</title>
+          <desc id="timing-desc">El reloj oscila una vez por segundo. Q0 a Q9 valen 1 durante un pulso cada una, en orden. ROJO vale 1 de Q0 a Q4, VERDE de Q5 a Q8 y AMARILLO solo en Q9.</desc>
+          <!-- js/views.js -->
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ ARMADO ═══════════════════ -->
+    <section id="armado" class="section section--build" aria-labelledby="armado-title">
+      <div class="section__head">
+        <p class="eyebrow">5 · Manos a la obra</p>
+        <h2 id="armado-title">Guía de armado en la protoboard</h2>
+        <p>Siete pasos. En la vista 3D puedes girar la protoboard con el mouse o el dedo y acercarte con la rueda o pellizcando.</p>
+      </div>
+
+      <details class="parts">
+        <summary>Lista de materiales</summary>
+        <ul id="parts-list"><!-- js/guide.js --></ul>
+      </details>
+
+      <div class="guide">
+        <ol class="guide__steps" id="guide-steps" aria-label="Pasos de armado"><!-- js/guide.js --></ol>
+
+        <div class="guide__view">
+          <div class="guide__visuals">
+            <div id="board-3d" class="stage3d stage3d--board" data-stage="board" hidden></div>
+            <svg id="board-2d" class="board-svg" role="img" aria-labelledby="board-2d-title">
+              <title id="board-2d-title">Protoboard, paso 1</title>
+              <!-- js/board2d.js -->
+            </svg>
+          </div>
+
+          <article class="guide__detail" aria-live="polite">
+            <h3 id="guide-step-title">Paso 1 · Alimentación</h3>
+            <p id="guide-step-text"></p>
+            <h4 class="guide__sub">Conexiones nuevas</h4>
+            <ul id="guide-step-wires" class="wire-list"></ul>
+          </article>
+
+          <div class="guide__nav">
+            <button type="button" class="btn" data-guide="prev">← Anterior</button>
+            <span id="guide-counter" aria-hidden="true">1 / 7</span>
+            <button type="button" class="btn btn--primary" data-guide="next">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Proyecto educativo. Sin rastreadores ni analítica. Revisa siempre las hojas de datos de tus componentes.</p>
+  </footer>
+
+  <noscript><p class="noscript">Esta página funciona mejor con JavaScript, pero todo el contenido de texto está disponible sin él.</p></noscript>
+</body>
+</html>

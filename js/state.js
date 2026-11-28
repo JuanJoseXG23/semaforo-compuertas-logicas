@@ -14,9 +14,10 @@ export const LIGHT_COLOR = { rojo: '#ff3b3b', amarillo: '#ffc21a', verde: '#2ee0
 
 /**
  * Señales lógicas del circuito para una cuenta.
+ *  Las OR van en cadena (como en el montaje de TinkerCad):
  *  A = Q5 + Q6       (74HC32, compuerta 1)
- *  B = Q7 + Q8       (74HC32, compuerta 2)
- *  C = A + B = VERDE (74HC32, compuerta 3)
+ *  B = A + Q7        (74HC32, compuerta 2)
+ *  C = B + Q8 = VERDE (74HC32, compuerta 3)
  *  D = C + Q9        (74HC32, compuerta 4)
  *  ROJO = NOT D      (74HC04, inversor 1)
  *  AMARILLO = Q9
@@ -24,8 +25,8 @@ export const LIGHT_COLOR = { rojo: '#ff3b3b', amarillo: '#ffc21a', verde: '#2ee0
 export function signals(count) {
   const q = Array.from({ length: 10 }, (_, i) => (i === count ? 1 : 0));
   const A = q[5] | q[6];
-  const B = q[7] | q[8];
-  const C = A | B;
+  const B = A | q[7];
+  const C = B | q[8];
   const D = C | q[9];
   const N = D ? 0 : 1;
   return { q, A, B, C, D, N, rojo: N, amarillo: q[9], verde: C };

@@ -136,11 +136,11 @@
         </li>
         <li class="card">
           <h3>3. La lógica: OR y NOT</h3>
-          <p><strong>VERDE</strong> = Q5 + Q6 + Q7 + Q8 (tres compuertas OR). <strong>AMARILLO</strong> = Q9. <strong>ROJO</strong> = NOT(VERDE + Q9): si no es verde ni amarillo, es rojo. Así cubre Q0–Q4 sin cablear esas cinco salidas.</p>
+          <p><strong>VERDE</strong> = Q5 + Q6 + Q7 + Q8, con tres compuertas OR en cadena: (Q5 + Q6), luego + Q7 y luego + Q8. <strong>AMARILLO</strong> = Q9. <strong>ROJO</strong> = NOT(VERDE + Q9): si no es verde ni amarillo, es rojo. Así cubre Q0–Q4 sin cablear esas cinco salidas.</p>
         </li>
         <li class="card">
           <h3>4. Las luces: LED</h3>
-          <p>Cada salida enciende un LED a través de una resistencia de 330 Ω, que limita la corriente a unos 9 mA. El resultado: 5 s rojo, 4 s verde y 1 s amarillo.</p>
+          <p>Cada salida enciende un LED a través de una resistencia de 330 Ω, que limita la corriente a unos 7,6 mA con las pilas de 4,5 V. El resultado: 5 s rojo, 4 s verde y 1 s amarillo.</p>
         </li>
       </ol>
     </section>
@@ -174,7 +174,7 @@
         <div class="sim__board">
           <svg id="sim-svg" class="sim-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
             <title id="sim-svg-title">Esquema del semáforo</title>
-            <desc id="sim-svg-desc">El 555 envía pulsos al 74HC4017. Sus salidas Q5 a Q8 entran a tres compuertas OR que dan la señal verde. Una cuarta OR suma verde y Q9, y un inversor NOT entrega la señal roja. Q9 enciende directamente el LED amarillo.</desc>
+            <desc id="sim-svg-desc">El 555 envía pulsos al 74HC4017. Sus salidas Q5 a Q8 entran a tres compuertas OR en cadena (Q5 más Q6, luego más Q7 y luego más Q8) que dan la señal verde. Una cuarta OR suma verde y Q9, y un inversor NOT entrega la señal roja. Q9 enciende directamente el LED amarillo.</desc>
             <!-- Lo dibuja js/sim2d.js -->
           </svg>
         </div>
@@ -205,8 +205,8 @@
               <th scope="col">Cuenta</th>
               <th scope="col">Salida en 1</th>
               <th scope="col">Q5+Q6</th>
-              <th scope="col">Q7+Q8</th>
-              <th scope="col">VERDE</th>
+              <th scope="col">+Q7</th>
+              <th scope="col">+Q8 = VERDE</th>
               <th scope="col">VERDE+Q9</th>
               <th scope="col">ROJO (NOT)</th>
               <th scope="col">AMARILLO (Q9)</th>

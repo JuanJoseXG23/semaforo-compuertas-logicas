@@ -8,11 +8,11 @@ Sitio educativo e interactivo que explica cómo armar un semáforo digital con u
 |---|---|
 | 555 astable | Reloj de ≈ 1 Hz (R1 = 10 kΩ, R2 = 68 kΩ, C1 = 10 µF → f ≈ 1,44 / ((R1 + 2·R2)·C1) ≈ 0,99 Hz) |
 | 74HC4017 | Cuenta de 0 a 9; solo una salida (Q0–Q9) vale 1 a la vez |
-| 74HC32 | A = Q5+Q6 · B = Q7+Q8 · **VERDE** = A+B · D = VERDE+Q9 |
+| 74HC32 | En cadena: A = Q5+Q6 · B = A+Q7 · **VERDE** = B+Q8 · D = VERDE+Q9 |
 | 74HC04 | **ROJO** = NOT D |
 | — | **AMARILLO** = Q9 |
 
-El resultado es un ciclo de 10 s: **5 s en rojo** (Q0–Q4), **4 s en verde** (Q5–Q8) y **1 s en amarillo** (Q9). Cada LED lleva una resistencia de 330 Ω. Las entradas sin uso del 74HC04 van a tierra.
+El resultado es un ciclo de 10 s: **5 s en rojo** (Q0–Q4), **4 s en verde** (Q5–Q8) y **1 s en amarillo** (Q9). Se alimenta con pilas de 4,5 V. Cada LED lleva una resistencia de 330 Ω (≈ 7,6 mA). Las entradas sin uso del 74HC04 van a tierra.
 
 ## Ejecutar en local
 

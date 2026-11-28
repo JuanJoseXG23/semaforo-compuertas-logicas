@@ -81,20 +81,21 @@ export function drawSim(svg) {
   text(token, 0, 5, '1', '', 'middle');
 
   // Cables Q5–Q9
-  wire(root, `M${TRACK_X} ${Q_Y(5)} H 480 V 300 H 540`, 'q5');
-  wire(root, `M${TRACK_X} ${Q_Y(6)} H 480 V 320 H 540`, 'q6');
-  wire(root, `M${TRACK_X} ${Q_Y(7)} H 480 V 380 H 540`, 'q7');
-  wire(root, `M${TRACK_X} ${Q_Y(8)} H 480 V 400 H 540`, 'q8');
+  // Las OR van en cadena: A = Q5+Q6, B = A+Q7, C = B+Q8 = VERDE.
+  wire(root, `M${TRACK_X} ${Q_Y(5)} H 450 V 300 H 470`, 'q5');
+  wire(root, `M${TRACK_X} ${Q_Y(6)} H 450 V 320 H 470`, 'q6');
+  wire(root, `M${TRACK_X} ${Q_Y(7)} H 450 V 360 H 570`, 'q7');
+  wire(root, `M${TRACK_X} ${Q_Y(8)} H 450 V 400 H 670`, 'q8');
   wire(root, `M${TRACK_X} ${Q_Y(9)} H 940`, 'q9');
   wire(root, `M760 ${Q_Y(9)} V 212 H 780`, 'q9');
 
-  orGate(root, 540, 310, 'A', 'Q5+Q6');
-  orGate(root, 540, 390, 'B', 'Q7+Q8');
-  wire(root, 'M602 310 H 620 V 340 H 650', 'A');
-  wire(root, 'M602 390 H 620 V 360 H 650', 'B');
-  orGate(root, 650, 350, 'C', 'VERDE');
-  wire(root, 'M712 350 H 940', 'C');
-  wire(root, 'M730 350 V 188 H 780', 'C');
+  orGate(root, 470, 310, 'A', 'Q5+Q6');
+  wire(root, 'M532 310 H 550 V 340 H 570', 'A');
+  orGate(root, 570, 350, 'B', '+Q7');
+  wire(root, 'M632 350 H 650 V 380 H 670', 'B');
+  orGate(root, 670, 390, 'C', '+Q8 = VERDE');
+  wire(root, 'M732 390 H 920 V 350 H 940', 'C');
+  wire(root, 'M750 390 V 188 H 780', 'C');
   orGate(root, 780, 200, 'D', 'VERDE+Q9');
   wire(root, 'M842 200 H 858', 'D');
   notGate(root, 858, 200, 'N');

@@ -1,7 +1,7 @@
 // Datos compartidos de la protoboard: los usan la vista 2D (board2d.js) y la 3D (board3d.js).
 // Unidad = 1 paso de 2,54 mm. Columna 1–63 → x. Filas → y.
-// Huecos: 'a5', 'j19' (filas a–j) o rieles 'tp12' (+5 V arriba), 'tn12' (GND arriba),
-// 'bn12' (GND abajo), 'bp12' (+5 V abajo).
+// Huecos: 'a5', 'j19' (filas a–j) o rieles 'tp12' (+4,5 V arriba), 'tn12' (GND arriba),
+// 'bn12' (GND abajo), 'bp12' (+4,5 V abajo).
 
 export const BOARD = { cols: 63, width: 65, height: 17 };
 
@@ -67,36 +67,36 @@ const RED = '#e53935', BLACK = '#263238', YEL = '#fdd835', BLUE = '#1e88e5', GRN
 
 export const WIRES = [
   // Paso 1: unir los rieles de arriba y de abajo
-  { id: 'w-p', from: 'tp62', to: 'bp62', color: RED, step: 1, note: '+5 V arriba ↔ +5 V abajo' },
+  { id: 'w-p', from: 'tp62', to: 'bp62', color: RED, step: 1, note: '+4,5 V arriba ↔ +4,5 V abajo' },
   { id: 'w-n', from: 'tn61', to: 'bn61', color: BLACK, step: 1, note: 'GND arriba ↔ GND abajo' },
 
   // Paso 2: 555
-  { id: 'w-555-vcc', from: 'tp4', to: 'a4', color: RED, step: 2, note: 'Pin 8 (VCC) a +5 V' },
+  { id: 'w-555-vcc', from: 'tp4', to: 'a4', color: RED, step: 2, note: 'Pin 8 (VCC) a +4,5 V' },
   { id: 'w-555-gnd', from: 'j4', to: 'bn4', color: BLACK, step: 2, note: 'Pin 1 (GND) a tierra' },
-  { id: 'w-555-rst', from: 'j7', to: 'bp7', color: RED, step: 2, note: 'Pin 4 (RESET) a +5 V' },
+  { id: 'w-555-rst', from: 'j7', to: 'bp7', color: RED, step: 2, note: 'Pin 4 (RESET) a +4,5 V' },
   { id: 'w-555-26', from: 'g5', to: 'c6', color: WHT, step: 2, note: 'Une el pin 2 con el pin 6' },
 
   // Paso 3: 4017
-  { id: 'w-4017-vcc', from: 'tp12', to: 'a12', color: RED, step: 3, note: 'Pin 16 (VCC) a +5 V' },
+  { id: 'w-4017-vcc', from: 'tp12', to: 'a12', color: RED, step: 3, note: 'Pin 16 (VCC) a +4,5 V' },
   { id: 'w-4017-gnd', from: 'j19', to: 'bn19', color: BLACK, step: 3, note: 'Pin 8 (GND) a tierra' },
   { id: 'w-4017-cp1', from: 'a15', to: 'tn15', color: BLACK, step: 3, note: 'Pin 13 (CP1, habilitación) a tierra' },
   { id: 'w-4017-mr', from: 'a13', to: 'tn13', color: BLACK, step: 3, note: 'Pin 15 (MR, reinicio) a tierra' },
   { id: 'w-clk', from: 'h6', to: 'b14', color: YEL, step: 3, note: 'Salida del 555 (pin 3) al reloj del 4017 (pin 14)' },
 
   // Paso 4: 74HC32
-  { id: 'w-32-vcc', from: 'tp26', to: 'a26', color: RED, step: 4, note: 'Pin 14 (VCC) a +5 V' },
+  { id: 'w-32-vcc', from: 'tp26', to: 'a26', color: RED, step: 4, note: 'Pin 14 (VCC) a +4,5 V' },
   { id: 'w-32-gnd', from: 'j32', to: 'bn32', color: BLACK, step: 4, note: 'Pin 7 (GND) a tierra' },
   { id: 'w-q5', from: 'i12', to: 'i26', color: GRN, step: 4, note: 'Q5 → 1A' },
   { id: 'w-q6', from: 'j16', to: 'j27', color: GRN, step: 4, note: 'Q6 → 1B' },
-  { id: 'w-q7', from: 'g17', to: 'g29', color: GRN, step: 4, note: 'Q7 → 2A' },
-  { id: 'w-q8', from: 'b19', to: 'h30', color: GRN, step: 4, note: 'Q8 → 2B' },
+  { id: 'w-1y', from: 'h28', to: 'h29', color: BLUE, step: 4, note: '1Y (Q5+Q6) → 2A' },
+  { id: 'w-q7', from: 'g17', to: 'g30', color: GRN, step: 4, note: 'Q7 → 2B' },
   { id: 'w-2y', from: 'g31', to: 'd31', color: BLUE, step: 4, note: '2Y → 3A' },
-  { id: 'w-1y', from: 'h28', to: 'c30', color: BLUE, step: 4, note: '1Y → 3B' },
+  { id: 'w-q8', from: 'b19', to: 'c30', color: GRN, step: 4, note: 'Q8 → 3B' },
   { id: 'w-3y', from: 'b32', to: 'b28', color: BLUE, step: 4, note: '3Y (verde) → 4A' },
   { id: 'w-q9', from: 'c17', to: 'c27', color: ORG, step: 4, note: 'Q9 → 4B' },
 
   // Paso 5: 74HC04
-  { id: 'w-04-vcc', from: 'tp37', to: 'a37', color: RED, step: 5, note: 'Pin 14 (VCC) a +5 V' },
+  { id: 'w-04-vcc', from: 'tp37', to: 'a37', color: RED, step: 5, note: 'Pin 14 (VCC) a +4,5 V' },
   { id: 'w-04-gnd', from: 'j43', to: 'bn43', color: BLACK, step: 5, note: 'Pin 7 (GND) a tierra' },
   { id: 'w-4y', from: 'd29', to: 'g37', color: BLUE, step: 5, note: '4Y → entrada del inversor (1A)' },
   { id: 'w-04-u3', from: 'j39', to: 'bn39', color: BLACK, step: 5, note: 'Entrada sin uso 2A (pin 3) a tierra' },
@@ -114,19 +114,19 @@ export const WIRES = [
 /** Pasos de la guía. `focus` = rango de columnas al que debe volar la cámara. */
 export const STEPS = [
   { n: 1, title: 'Alimentación', focus: [1, 63],
-    text: 'Conecta la fuente de 5 V: el positivo al riel rojo (+) de arriba y el negativo al riel azul (−). Luego une los rieles de arriba con los de abajo con dos cables, para tener 5 V y tierra en ambos lados.' },
+    text: 'Conecta el portapilas de 4,5 V (3 pilas AA): el positivo al riel rojo (+) de arriba y el negativo al riel azul (−). Luego une los rieles de arriba con los de abajo con dos cables, para tener 4,5 V y tierra en ambos lados.' },
   { n: 2, title: 'Reloj con el 555', focus: [1, 10],
-    text: 'Coloca el 555 sobre el canal central, con la muesca a la izquierda. R1 (10 kΩ) va de +5 V al pin 7; R2 (68 kΩ) va del pin 7 al pin 6. Une los pines 2 y 6, y pon C1 (10 µF) entre el pin 2 y tierra, con la pata larga (+) hacia el pin. C2 (10 nF) va del pin 5 a tierra. Así el 555 entrega un pulso de 1 Hz por el pin 3.' },
+    text: 'Coloca el 555 sobre el canal central, con la muesca a la izquierda. R1 (10 kΩ) va de +4,5 V al pin 7; R2 (68 kΩ) va del pin 7 al pin 6. Une los pines 2 y 6, y pon C1 (10 µF) entre el pin 2 y tierra, con la pata larga (+) hacia el pin. C2 (10 nF) va del pin 5 a tierra. Así el 555 entrega un pulso de 1 Hz por el pin 3.' },
   { n: 3, title: 'Contador 74HC4017', focus: [9, 22],
-    text: 'Coloca el 4017 con la muesca a la izquierda. Alimenta el pin 16 con 5 V y el pin 8 con tierra. Conecta a tierra los pines 13 (habilitación) y 15 (reinicio). Lleva la salida del 555 (pin 3) al pin 14, la entrada de reloj. Con cada pulso, el "1" pasa de Q0 a Q1, luego a Q2… hasta Q9 y vuelve a empezar.' },
+    text: 'Coloca el 4017 con la muesca a la izquierda. Alimenta el pin 16 con +4,5 V y el pin 8 con tierra. Conecta a tierra los pines 13 (habilitación) y 15 (reinicio). Lleva la salida del 555 (pin 3) al pin 14, la entrada de reloj. Con cada pulso, el "1" pasa de Q0 a Q1, luego a Q2… hasta Q9 y vuelve a empezar.' },
   { n: 4, title: 'Compuertas OR 74HC32', focus: [10, 34],
-    text: 'El 74HC32 trae cuatro compuertas OR. Las dos primeras juntan Q5+Q6 y Q7+Q8; la tercera junta esos dos resultados y da la señal VERDE (cuentas 5 a 8). La cuarta junta VERDE con Q9: su salida vale 1 cuando el semáforo NO está en rojo.' },
+    text: 'El 74HC32 trae cuatro compuertas OR. Van en cadena: la primera junta Q5+Q6; la segunda suma Q7 a ese resultado, y la tercera suma Q8. Su salida es la señal VERDE (cuentas 5 a 8). La cuarta junta VERDE con Q9: su salida vale 1 cuando el semáforo NO está en rojo.' },
   { n: 5, title: 'Inversor 74HC04', focus: [27, 45],
     text: 'El inversor convierte "no está en rojo" en "está en rojo": ROJO = NOT(VERDE + Q9). Conecta la salida de la cuarta OR (pin 11 del 74HC32) a la entrada 1A del 74HC04. Lleva a tierra las entradas que no uses: en los chips CMOS, una entrada al aire puede causar fallas y consumo extra.' },
   { n: 6, title: 'Los tres LED', focus: [36, 62],
     text: 'Cada LED lleva su resistencia de 330 Ω hacia tierra. La pata larga (ánodo) recibe la señal: el rojo, la salida del inversor; el amarillo, Q9 directamente; el verde, la salida de la tercera OR.' },
   { n: 7, title: 'Prueba final', focus: [1, 63],
-    text: 'Revisa la orientación de los chips y de C1, y conecta la alimentación. Deberías ver 5 s en rojo, 4 s en verde y 1 s en amarillo, en bucle. Si nada enciende, mide 5 V entre los pines VCC y GND de cada chip.' },
+    text: 'Revisa la orientación de los chips y de C1, y conecta la alimentación. Deberías ver 5 s en rojo, 4 s en verde y 1 s en amarillo, en bucle. Si nada enciende, mide unos 4,5 V entre los pines VCC y GND de cada chip.' },
 ];
 
 export const PARTS = [
@@ -141,6 +141,6 @@ export const PARTS = [
   { qty: 1, name: 'Condensador cerámico de 10 nF (C2)' },
   { qty: 3, name: 'LED de 5 mm: rojo, amarillo y verde' },
   { qty: 1, name: 'Protoboard de 830 puntos' },
-  { qty: 1, name: 'Fuente de 5 V (cargador USB o regulador 7805)' },
+  { qty: 1, name: 'Portapilas de 4,5 V (3 pilas AA de 1,5 V)' },
   { qty: 30, name: 'Cables de puente (aprox.)' },
 ];
